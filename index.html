@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <style>
+        :root {
+            --bg-color: #fff5f6;
+            --primary-pink: #ff7597;
+            --dark-pink: #e65c80;
+            --envelope-color: #ff9fb6; 
+            --gold-accent: #f0c674; 
+            --text-color: #4a373b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ffe3e8 0%, #fff5f6 100%);
+        }
+        .hero h1 { font-size: 3rem; color: var(--dark-pink); margin-bottom: 10px; }
+        .arrow { margin-top: 30px; font-size: 2rem; animation: bounce 2s infinite; color: var(--primary-pink); }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+
+        /* --- Timeline Styles --- */
+        .timeline-container { position: relative; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; background: var(--primary-pink); transform: translateX(-50%); border-radius: 2px; }
+        .timeline-item { padding: 20px 40px; position: relative; width: 50%; opacity: 0; transform: translateY(40px); transition: all 0.6s ease-out; }
+        .timeline-item.active { opacity: 1; transform: translateY(0); }
+        .left { left: 0; } .right { left: 50%; }
+        .timeline-content { padding: 20px; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(255, 117, 151, 0.1); position: relative; }
+        .date { display: block; font-weight: bold; color: var(--primary-pink); margin-bottom: 5px; }
+        @media (max-width: 768px) { .timeline-line { left: 30px; } .timeline-item { width: 100%; left: 0; padding-left: 60px; padding-right: 20px; } .right { left: 0; } }
+
+        /* === TIMELINE COLLAGE === */
+        .timeline-collage-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 40px auto;
+            max-width: 500px;
+            padding: 0 20px;
+        }
+        .timeline-collage {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            background: white;
+            padding: 15px 15px 40px 15px; 
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(255, 117, 151, 0.5), 0 10px 25px rgba(0,0,0,0.15); 
+            transform: rotate(-3deg);
+            transition: transform 0.3s ease;
+        }
+        .timeline-collage:hover { transform: scale(1.05) rotate(0deg); }
+
+        /* === 100% RANDOMIZED & SCATTERED PHOTOS === */
+        .scrapbook-photo {
+            position: absolute;
+            width: 300px; 
+            height: auto;
+            background: white;
+            padding: 8px 8px 25px 8px; 
+            border-radius: 6px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            z-index: 5;
+            animation: floatPhotos 6s ease-in-out infinite;
+        }
+
+        /* Unique Glow Effects */
+        .photo-1, .photo-4, .photo-7 { box-shadow: 0 0 22px rgba(255, 117, 151, 0.55), 0 5px 10px rgba(0,0,0,0.1); }
+        .photo-2, .photo-5, .photo-8 { box-shadow: 0 0 22px rgba(230, 92, 128, 0.65), 0 5px 10px rgba(0,0,0,0.1); }
+        .photo-3, .photo-6, .photo-9 { box-shadow: 0 0 22px rgba(255, 148, 176, 0.75), 0 5px 10px rgba(0,0,0,0.1); }
+
+        .scrapbook-photo:hover {
+            transform: scale(1.3) rotate(0deg) !important; /* Zooms bigger and straightens on hover */
+            box-shadow: 0 0 40px rgba(230, 92, 128, 0.95), 0 15px 30px rgba(0,0,0,0.25);
+            z-index: 30; 
+        }
+
+        /* 🎯 ULTRA-RANDOM ORIENTATION & FILL:
+           Har ek photo alag position aur alag tilt (-15deg se +18deg) par hai, 
+           jisse poora section organic aur teda-meda dikhega bina kisi alignment ke.
+        */
+        .photo-1 { top: 2%; left: 4%; transform: rotate(-14deg); animation-delay: 0s; }
+        .photo-2 { top: 6%; right: 5%; transform: rotate(18deg); animation-delay: 1.2s; }
+        
+        .photo-3 { top: 24%; left: 12%; transform: rotate(15deg); animation-delay: 2.3s; z-index: 6; }
+        .photo-4 { top: 29%; right: 2%; transform: rotate(-11deg); animation-delay: 0.7s; }
+        
+        /* .photo-5 { top: 80%; left: 2%; transform: rotate(-9deg); animation-delay: 1.8s; }
+        .photo-6 { top: 80%; right: 10%; transform: rotate(13deg); animation-delay: 2.9s; z-index: 6; } */
+        
+        .photo-9 { top: 85%; left: 6%; transform: rotate(-15deg); animation-delay: 0.4s; }
+        .photo-7 { bottom: 14%; left: 14%; transform: rotate(11deg); animation-delay: 2s; }
+        .photo-8 { bottom: 8%;  transform: rotate(-13deg); animation-delay: 1.5s; }
+
+        @keyframes floatPhotos {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); } 
+        }
+
+        /* Mobile Adjustments (Keeps the tilt but scales down safely) */
+        @media (max-width: 768px) {
+            .scrapbook-photo { width: 90px; padding: 5px 5px 15px 5px; }
+            .photo-1 { top: 2%; left: 2%; transform: rotate(-10deg); } 
+            .photo-2 { top: 4%; right: 2%; transform: rotate(12deg); }
+            .photo-3 { top: 21%; left: 1%; transform: rotate(10deg); } 
+            .photo-4 { top: 23%; right: 1%; transform: rotate(-8deg); }
+            /* .photo-5 { top: 44%; left: -2%; transform: rotate(-7deg); } 
+            .photo-6 { top: 46%; right: -2%; transform: rotate(9deg); } */
+            .photo-7 { bottom: 8%; left: 1%; transform: rotate(8deg); } 
+            .photo-8 { bottom: 6%; right: 1%; transform: rotate(-11deg); }
+            .photo-9 { display: none; } 
+            .timeline-collage { max-width: 280px; }
+        }
+
+        /* === PROPOSAL SECTION === */
+        .proposal-section {
+            min-height: 195vh; /* Gives elite breathing room so random tiles don't squish */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative; 
+            background-color: #ffeef1; 
+            padding-bottom: 120px; 
+            overflow: hidden;
+        }
+
+        .proposal-section::before {
+            content: '🌹'; position: absolute; font-size: 5rem; left: 15%; top: 2%; opacity: 0.15; animation: floatBackground 6s ease-in-out infinite;
+        }
+        .proposal-section::after {
+            content: '💝'; position: absolute; font-size: 6rem; right: 15%; bottom: 10%; opacity: 0.15; animation: floatBackground 8s ease-in-out infinite reverse;
+        }
+        @keyframes floatBackground { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(15deg); } }
+
+        /* ENVELOPE SETUP */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            z-index: 15;
+            width: 320px;
+            height: 220px;
+            margin-top: 100px; 
+        }
+
+        .envelope-wrapper::before, .envelope-wrapper::after {
+            content: '❤️'; position: absolute; font-size: 4rem; color: rgba(255, 117, 151, 0.4); animation: floatHeart 4s ease-in-out infinite; z-index: -1; 
+        }
+        .envelope-wrapper::before { top: -90px; left: -70px; }
+        .envelope-wrapper::after { bottom: -50px; right: -70px; animation-delay: 2s; }
+        @keyframes floatHeart { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-15px) scale(1.1); } }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: var(--envelope-color);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .flap {
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 115px solid #e65c80; 
+            transform-origin: top;
+            transition: transform 0.4s ease, z-index 0.2s ease;
+            z-index: 4; 
+        }
+
+        .pocket {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 100%;
+            background: #ffa8be;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            z-index: 3;
+            clip-path: polygon(0 45%, 50% 100%, 100% 45%, 100% 100%, 0 100%);
+        }
+
+        .seal {
+            position: absolute;
+            top: 95px; left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            background: var(--gold-accent);
+            padding: 8px 10px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            z-index: 5;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 10px; left: 15px; right: 15px;
+            height: 160px; 
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.5s ease, height 0.5s ease;
+            z-index: 2; 
+            text-align: center;
+            border: 1px solid #ffedf1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letter-content {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            width: 100%;
+        }
+
+        .letter h2 { font-size: 1.3rem; color: var(--dark-pink); margin-bottom: 10px; }
+        .letter p { font-size: 0.9rem; line-height: 1.4; margin-bottom: 10px; }
+
+        /* === OPEN STATE === */
+        .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+        .envelope.open .letter { transform: translateY(-200px); height: 380px; z-index: 5; box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .envelope.open .letter-content { opacity: 1; visibility: visible; transition-delay: 0.4s; }
+        .envelope.open .seal { opacity: 0; transform: translateX(-50%) scale(0); }
+
+        .click-hint {
+            margin-top: 35px; font-size: 1rem; color: var(--dark-pink); font-weight: bold; font-style: italic; animation: pulseHint 1.5s infinite;
+        }
+        @keyframes pulseHint { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        /* Buttons & Success */
+        .buttons { margin-top: 15px; display: flex; justify-content: center; gap: 15px; width: 100%; }
+        .btn { padding: 10px 22px; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; transition: transform 0.2s; }
+        .yes-btn { background: var(--primary-pink); color: white; box-shadow: 0 4px 10px rgba(255, 117, 151, 0.3); }
+        .yes-btn:hover { transform: scale(1.05); }
+        .no-btn { background: #eee; color: #777; position: relative; transition: all 0.1s ease; }
+
+        .success-screen { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(255, 245, 246, 0.98); display: none; justify-content: center; align-items: center; z-index: 999; text-align: center; }
+        .success-content h1 { font-size: 3.5rem; color: var(--dark-pink); margin-bottom: 15px;}
+        .hearts-animation { font-size: 2.5rem; margin-top: 20px; animation: pulse 1s infinite;}
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Hey Cutieeee💗</h1>
+            <p>A little stroll down our memory lane. Scroll down slowly.</p>
+            <div class="arrow">↓</div>
+        </div>
+    </header>
+
+    <main class="timeline-container">
+        <div class="timeline-line"></div>
+
+        <div class="timeline-item left scroll-reveal">
+            <div class="timeline-content">
+                <span class="date">The Beginning ✨</span>
+                <h3>Where It All Started</h3>
+                <p>So.. kahani shuru hoti hai just by a dropping of table and meine tumse pucha ki "lagi toh nhi".. From there it all started. And how it changed many things..Idk, i just can't express..</p>
+            </div>
+        </div>
+
+        <div class="timeline-item right scroll-reveal">
+            <div class="timeline-content">
+                <span class="date">Showing Interest 😍</span>
+                <h3>Endless Affection</h3>
+                <p>Jab kuchh dinn baat huyi and tum mere barre mein possessive hone lage, i started showing interest in you. idk but ur possessiveness and cute jealousy attracted me and I just forgot everyone.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item left scroll-reveal">
+            <div class="timeline-content">
+                <span class="date">Your Shy Personanlity🤭</span>
+                <h3>Shyness Over Me</h3>
+                <p>IK ki tum bahut shy ho and kabhi - kabhi i take it seriously ki mujhse baat kyu nhi kr rhi (dont mind it)but i can understand...</p>
+            </div>
+        </div>
+    </main>
+
+    <div class="timeline-collage-wrapper">
+        <img src="collage.jpeg" class="timeline-collage" alt="Our Special Collage">
+    </div>
+
+    <section class="proposal-section">
+
+        <img src="pic1.jpeg" class="scrapbook-photo photo-1" alt="Memory 1">  
+        <img src="pic2.jpeg" class="scrapbook-photo photo-2" alt="Memory 2">  
+        <img src="pic3.jpeg" class="scrapbook-photo photo-3" alt="Memory 3">  
+        <img src="pic4.jpeg" class="scrapbook-photo photo-4" alt="Memory 4">  
+        <!-- <img src="pic5.jpeg" class="scrapbook-photo photo-5" alt="Memory 5">  
+        <img src="pic6.jpeg" class="scrapbook-photo photo-6" alt="Memory 6">   -->
+        <img src="pic7.jpeg" class="scrapbook-photo photo-7" alt="Memory 7">  
+        <img src="pic8.jpeg" class="scrapbook-photo photo-8" alt="Memory 8">  
+        <img src="pic9.jpeg" class="scrapbook-photo photo-9" alt="Memory 9">  
+
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope" id="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <div class="seal">💖</div>
+                
+                <div class="letter" id="letter">
+                    <div class="letter-content">
+                        <h2>To My Forever... ❤️</h2>
+                        <p>I dont know what to say. I alawys miss you, think about u...Even though u r far apart but my Heart is always with you..🫶</p>
+                        <p>I dont want anyone else better or perfect. i just want you... And i can't express how much i deeply in love with u...But I LOVE YOU...And i want to be your lifetime KUCHUUU...🧿</p>
+                        <h3 style="margin-top: 15px; color: var(--dark-pink);">Will you be mine? 💍</h3>
+                        <div class="buttons">
+                            <button class="btn yes-btn" onclick="celebrate(event)">YES! 💖</button>
+                            <button class="btn no-btn" id="noBtn">No u wish 😜</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="click-hint">Click the envelope to open your letter...</p>
+    </section>
+
+    <div class="success-screen" id="successScreen">
+        <div class="success-content">
+            <h1>YAYYYY! 💖✨</h1>
+            <p>You just made me the happiest person alive. I love you to the moon and back!</p>
+            <div class="hearts-animation">❤️❤️❤️💋💋💋💓💓💓</div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Scroll Reveal
+        const items = document.querySelectorAll('.scroll-reveal');
+        const revealOnScroll = () => {
+            const triggerBottom = window.innerHeight * 0.85;
+            items.forEach(item => {
+                const itemTop = item.getBoundingClientRect().top;
+                if(itemTop < triggerBottom) {
+                    item.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // 2. Open/Close Envelope
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const envelope = document.getElementById('envelope');
+        
+        envelopeWrapper.addEventListener('click', (e) => {
+            if (e.target.closest('.buttons')) return; 
+            envelope.classList.toggle('open');
+        });
+
+        // 3. NO BUTTON RUNAWAY GAME
+        const noBtn = document.getElementById('noBtn');
+        const moveNoButton = (e) => {
+            if (!envelope.classList.contains('open')) return; 
+
+            e.preventDefault(); 
+            e.stopPropagation(); 
+            
+            const padding = 100; 
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            noBtn.style.zIndex = '9999'; 
+        };
+
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+        noBtn.addEventListener('click', moveNoButton); 
+
+        // 4. Celebration Success Screen
+        function celebrate(e) {
+            e.stopPropagation();
+            document.getElementById('successScreen').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
